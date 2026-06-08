@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trình tạo hóa đơn điện — PG&amp;E Energy Statement</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- ====== FORM PANEL ====== -->
+    <aside class="panel" id="panel">
+      <header class="panel__head">
+        <h1>⚡ Tạo hóa đơn điện</h1>
+        <p>Điền thông tin bên dưới, hóa đơn sẽ tự cập nhật.</p>
+      </header>
+
+      <div class="panel__body">
+        <fieldset>
+          <legend>Thông tin tài khoản</legend>
+          <label>Số tài khoản (Account No)
+            <input type="text" data-bind="accountNo" value="2858358778-4">
+          </label>
+          <label>Ngày sao kê (Statement Date)
+            <input type="text" data-bind="statementDate" value="04/02/2026">
+          </label>
+          <label>Ngày đến hạn (Due Date)
+            <input type="text" data-bind="dueDate" value="05/03/2026">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Phục vụ cho (Service For)</legend>
+          <label>Loại khách hàng
+            <input type="text" data-bind="custType" value="Residential CARE Customer">
+          </label>
+          <label>Tên khách hàng
+            <input type="text" data-bind="custName" value="JOHNSON KAREN">
+          </label>
+          <label>Dòng địa chỉ phụ
+            <input type="text" data-bind="addrExtra" value="Extra Address Line">
+          </label>
+          <label>Địa chỉ
+            <input type="text" data-bind="addrStreet" value="5960 VERIBEST PARK RD">
+          </label>
+          <label>Thành phố, Bang ZIP
+            <input type="text" data-bind="addrCity" value="MILES, TX 76861">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Liên hệ &amp; văn phòng</legend>
+          <label>Số điện thoại
+            <input type="text" data-bind="phone" value="1-800-743-5000">
+          </label>
+          <label>Website
+            <input type="text" data-bind="website" value="www.pge.com/MyEnergy">
+          </label>
+          <label>Địa chỉ văn phòng (dòng 1)
+            <input type="text" data-bind="officeLine1" value="5960 VERIBEST PARK RD">
+          </label>
+          <label>Địa chỉ văn phòng (dòng 2)
+            <input type="text" data-bind="officeLine2" value="MILES, TX 76861">
+          </label>
+          <label>Chương trình đã đăng ký
+            <input type="text" data-bind="program" value="CARE Discount">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tóm tắt tài khoản (Account Summary)</legend>
+          <label>Số dư hóa đơn trước
+            <input type="text" data-bind="prevAmount" value="1,775.03">
+          </label>
+          <label>Đã thanh toán
+            <input type="text" data-bind="payments" value="-1,775.03">
+          </label>
+          <label>Số dư chưa thanh toán
+            <input type="text" data-bind="unpaid" value="0.00">
+          </label>
+          <label>Phí điện kỳ này (Current Electric Charges)
+            <input type="text" data-bind="currentCharges" value="61.38">
+          </label>
+          <label>Tổng phải trả (Total Amount Due)
+            <input type="text" data-bind="totalDue" value="61.38">
+          </label>
+          <label>Ghi chú giảm giá CARE
+            <input type="text" data-bind="careNote" value="Current charges include a discount of $46.02 for CARE.">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Biểu đồ lịch sử dùng điện</legend>
+          <label>Các cột (kWh, ngăn cách bằng dấu phẩy)
+            <input type="text" data-bind="chart" value="120,180,90,160,150,170,160,440,200,180,200,90">
+          </label>
+          <label>Nhãn trục X (ngăn cách bằng dấu phẩy)
+            <input type="text" data-bind="chartLabels" value="6/09,7/09,8/09,9/09,10/09,11/09,12/07,1/09,2/07,3/10,4/09,5/09">
+          </label>
+          <div class="row">
+            <label>1 năm trước (kWh/ngày)
+              <input type="text" data-bind="usageYearAgo" value="N/A">
+            </label>
+            <label>Kỳ trước
+              <input type="text" data-bind="usageLast" value="55.77">
+            </label>
+            <label>Kỳ này
+              <input type="text" data-bind="usageCurrent" value="21.06">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Thông điệp quan trọng</legend>
+          <label>Tiêu đề
+            <input type="text" data-bind="msgTitle" value="Summer electric baseline season">
+          </label>
+          <label>Nội dung
+            <textarea data-bind="msgBody" rows="4">The summer electric baseline season began on May 1. The total electric baseline quantities shown in your energy statement were calculated using daily summer baseline quantities. Any billing days in the billing period prior to April 1 were calculated with winter gas baseline quantities.</textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Cuống thanh toán &amp; chân trang</legend>
+          <label>Dãy số (barcode line)
+            <input type="text" data-bind="barcode" value="99901234567890100000XXXXX0000000XXXXXXX">
+          </label>
+          <label>Địa chỉ đơn vị (dòng 1)
+            <input type="text" data-bind="payeeLine1" value="PG&amp;E">
+          </label>
+          <label>Địa chỉ đơn vị (dòng 2)
+            <input type="text" data-bind="payeeLine2" value="BOX 997300">
+          </label>
+          <label>Địa chỉ đơn vị (dòng 3)
+            <input type="text" data-bind="payeeLine3" value="MILES, TX 76861">
+          </label>
+          <label>Số trang
+            <input type="text" data-bind="pageInfo" value="Page 1 of 3">
+          </label>
+        </fieldset>
+      </div>
+
+      <footer class="panel__foot">
+        <button id="printBtn" class="btn btn--primary">🖨️ In / Lưu PDF</button>
+        <button id="resetBtn" class="btn">⟲ Đặt lại</button>
+      </footer>
+    </aside>
+
+    <!-- ====== BILL PREVIEW ====== -->
+    <main class="stage">
+      <div class="bill" id="bill">
+
+        <!-- Top blue header -->
+        <div class="bill__topbar">
+          <div class="bill__brandzone">
+            <div class="logo">PG&amp;E</div>
+            <div class="brandtext">
+              <div class="brandtext__title">ENERGY STATEMENT</div>
+              <div class="brandtext__url" data-out="website">www.pge.com/MyEnergy</div>
+            </div>
+          </div>
+          <div class="bill__acct">
+            <div class="acctrow"><span>Account No:</span><b data-out="accountNo"></b></div>
+            <div class="acctrow"><span>Statement Date:</span><b data-out="statementDate"></b></div>
+            <div class="acctrow acctrow--due"><span>Due Date:</span><b data-out="dueDate"></b></div>
+          </div>
+        </div>
+
+        <!-- Main two-column body -->
+        <div class="bill__main">
+          <!-- Left column -->
+          <div class="col col--left">
+            <h2 class="hd">Service For:</h2>
+            <p class="svc">
+              <span data-out="custType"></span><br>
+              <b data-out="custName"></b><br>
+              <span data-out="addrExtra"></span><br>
+              <span data-out="addrStreet"></span><br>
+              <span data-out="addrCity"></span>
+            </p>
+
+            <h3 class="bar">Questions about your bill?</h3>
+            <p class="small">
+              24 hours per day, 7 days per week<br>
+              Phone: <span data-out="phone"></span><br>
+              <span data-out="website2"></span>
+            </p>
+
+            <h3 class="bar">Local Office Address</h3>
+            <p class="small">
+              <span data-out="officeLine1"></span><br>
+              <span data-out="officeLine2"></span>
+            </p>
+
+            <h3 class="bar">Your Enrolled Programs</h3>
+            <p class="small" data-out="program"></p>
+          </div>
+
+          <!-- Right column -->
+          <div class="col col--right">
+            <h2 class="hd">Your Account Summary</h2>
+            <div class="summary">
+              <div class="srow"><span>Amount Due on Previous Statement</span><span>$<span data-out="prevAmount"></span></span></div>
+              <div class="srow"><span>Payment(s) Received Since Last Statement</span><span data-out="paymentsFmt"></span></div>
+              <div class="srow srow--top"><span>Previous Unpaid Balance</span><span>$<span data-out="unpaid"></span></span></div>
+              <div class="srow"><span>Current Electric Charges</span><span>$<span data-out="currentCharges"></span></span></div>
+            </div>
+
+            <div class="totalbox">
+              <span>Total Amount Due by <b data-out="dueDate2"></b></span>
+              <b class="totalbox__amt">$<span data-out="totalDue"></span></b>
+            </div>
+
+            <div class="carenote">
+              <span class="carenote__icon">$</span>
+              <span data-out="careNote"></span>
+            </div>
+
+            <!-- chart -->
+            <div class="chartbox">
+              <div class="chartbox__head">
+                <b>Electric Monthly Billing History</b>
+                <span>Daily Usage Comparison</span>
+              </div>
+              <div class="chartbox__body">
+                <div class="chart" id="chart"></div>
+                <div class="usage">
+                  <div class="usage__cols">
+                    <div><small>1 Year<br>Ago</small></div>
+                    <div><small>Last<br>Period</small></div>
+                    <div><small>Current<br>Period</small></div>
+                  </div>
+                  <div class="usage__vals">
+                    <div data-out="usageYearAgo"></div>
+                    <div data-out="usageLast"></div>
+                    <div data-out="usageCurrent"></div>
+                  </div>
+                  <div class="usage__note">Electric kWh / Day</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Important messages -->
+        <div class="bill__messages">
+          <h3 class="msgtitle">Important Messages</h3>
+          <p><b data-out="msgTitle"></b> <span data-out="msgBody"></span></p>
+        </div>
+
+        <!-- Tear-off divider -->
+        <div class="bill__tear">
+          <span>Please return this portion with your payment. No staples or paper clips. Do not fold. Thank you.</span>
+        </div>
+
+        <!-- barcode -->
+        <div class="bill__barcode" data-out="barcode"></div>
+
+        <!-- payment stub -->
+        <div class="bill__stub">
+          <div class="stub__logo">PG&amp;E</div>
+          <div class="stub__acct" data-out="accountNo"></div>
+          <div class="stub__cell">
+            <small>Due Date:</small>
+            <b data-out="dueDate3"></b>
+          </div>
+          <div class="stub__cell">
+            <small>Total Amount Due:</small>
+            <b>$<span data-out="totalDue"></span></b>
+          </div>
+          <div class="stub__cell stub__cell--enclosed">
+            <small>Amount Enclosed:</small>
+            <div class="enclosed">$<span class="enclosed__line"></span></div>
+          </div>
+        </div>
+
+        <!-- footer addresses -->
+        <div class="bill__footer">
+          <div class="foot__service">
+            <span data-out="custTypeUpper"></span><br>
+            <span data-out="addrStreet"></span><br>
+            <span data-out="addrCity"></span><br>
+            <span data-out="addrExtraUpper"></span>
+          </div>
+          <div class="foot__payee">
+            <span data-out="payeeLine1"></span><br>
+            <span data-out="payeeLine2"></span><br>
+            <span data-out="payeeLine3"></span>
+          </div>
+        </div>
+
+        <div class="bill__qr">
+          <div class="qr"></div>
+          <span class="pageinfo" data-out="pageInfo"></span>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
