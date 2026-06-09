@@ -16,6 +16,15 @@
       </header>
 
       <div class="panel__body">
+        <fieldset class="quickfill">
+          <legend>⚡ Điền nhanh từ dữ liệu</legend>
+          <label>Dán 1 dòng dữ liệu (tách bằng dấu <code>/</code>)
+            <textarea id="quickInput" rows="3" placeholder="Sep 28 2015 5:37PM/176546118/Kaminsky, Cathie /105 Longvue Dr / White Oak, PA 15131/4124751689/(Feb 28, 1959)/UID:8427932/cckam@comcast.net/1689/ALIAS:c8427932/"></textarea>
+          </label>
+          <button id="autoFillBtn" type="button" class="btn btn--primary" style="width:100%">✨ Điền tự động</button>
+          <p class="hint">Số tài khoản, ngày, số tiền sẽ được tạo ngẫu nhiên theo quy tắc. Bấm lại để tạo bộ số mới.</p>
+        </fieldset>
+
         <fieldset>
           <legend>Thông tin tài khoản</legend>
           <label>Số tài khoản (Account No)
@@ -91,6 +100,7 @@
 
         <fieldset>
           <legend>Biểu đồ lịch sử dùng điện</legend>
+          <button id="genChartBtn" type="button" class="btn" style="width:100%;margin-bottom:10px">🎲 Tạo biểu đồ ngẫu nhiên</button>
           <label>Các cột (kWh, ngăn cách bằng dấu phẩy)
             <input type="text" data-bind="chart" value="120,180,90,160,150,170,160,440,200,180,200,90">
           </label>
